@@ -2,7 +2,7 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use keel::adapt::db::Sqlite;
-use keel::{Core, bootstrap};
+use keel::{Core, Grant, bootstrap};
 use posta::{Accept, Error, Kind, Post, Reply, Store};
 use std::path::Path;
 use std::sync::Arc;
@@ -13,17 +13,9 @@ async fn boot(path: &Path) -> Arc<Core<Sqlite>> {
     let mut boot = bootstrap(posta::graph(), wire).expect("bootstrap");
     let token = boot.mint().await.expect("mint");
     let core = boot.seal(&token).await.expect("seal");
-    core.put(
-        "@grant",
-        &[
-            ("who", "anon"),
-            ("verb", "see"),
-            ("unit", "*"),
-            ("scope", "all"),
-        ],
-    )
-    .await
-    .expect("grant");
+    core.grant(Grant::new("anon", "see", "*", "all"))
+        .await
+        .expect("grant");
     core.share()
 }
 
