@@ -1,13 +1,12 @@
+[identity]
+ns = "posta"
+
 [layout]
 
 [[layout.seat]]
 path = "crates/*"
 anchor = ["Cargo.toml"]
 note = "The posta library crate."
-
-[[layout.seat]]
-path = "docs"
-note = "The postal vocabulary and the cold-start verification closure."
 
 [[layout.seat]]
 path = ".cargo"
